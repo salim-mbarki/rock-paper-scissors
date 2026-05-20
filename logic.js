@@ -8,7 +8,42 @@ function getComputerChoice() {
 
 function getHumanChoice() {
     const humanChoice = prompt('Pick your choice:');
-    console.log(humanChoice);
+    return humanChoice.toLocaleLowerCase();
 }
 
-getHumanChoice();
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice === computerChoice) {
+        console.log(`It's a draw!`);
+    } else if (humanChoice === 'rock' && computerChoice === 'paper') {
+        console.log(`Computer chose: ${computerChoice}`);
+        console.log(`You lose! Paper beats Rock`);
+        computerScore++;
+    } else if (humanChoice === 'rock' && computerChoice === 'scissors') {
+        console.log(`Computer chose: ${computerChoice}`);
+        console.log(`You win! Rock beats Scissors`);
+        humanScore++;
+    } else if (humanChoice === 'paper' && computerChoice === 'scissors') {
+        console.log(`Computer chose: ${computerChoice}`);
+        console.log(`You lose! Scissors beats Paper`);
+        computerScore++;
+    } else if (humanChoice === 'paper' && computerChoice === 'rock') {
+        console.log(`Computer chose: ${computerChoice}`);
+        console.log(`You win! Paper beats Rock`);
+        humanScore++;
+    } else if (humanChoice === 'scissors' && computerChoice === 'rock') {
+        console.log(`Computer chose: ${computerChoice}`);
+        console.log(`You lose! Rock beats Scissors`);
+        computerScore++;
+    } else if (humanChoice === 'scissors' && computerChoice === 'paper') {
+        console.log(`Computer chose: ${computerChoice}`);
+        console.log(`You win! Scissors beats paper`);
+        humanScore++;
+    }
+    console.log(`Human score: ${humanScore}`);
+    console.log(`Computer score: ${computerScore}`);
+}
+
+let humanChoice = getHumanChoice();
+let computerChoice = getComputerChoice();
+
+playRound(humanChoice, computerChoice);
