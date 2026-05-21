@@ -8,7 +8,7 @@ function getHumanChoice() {
     return humanChoice.toLocaleLowerCase();
 }
 
-function getResult(humanScore, computerScore) {
+function getGameResult(humanScore, computerScore) {
     let result = '';
     if (humanScore > computerScore) {
         result = 'Human won!';
@@ -20,38 +20,34 @@ function getResult(humanScore, computerScore) {
     return result;
 }
 
+function capitalizeWord(word) {
+    return word[0].toUpperCase() + word.slice(1);
+}
+
+function getRoundResult(computerChoice, message) {
+    console.log(`Computer chose: ${capitalizeWord(computerChoice)}`);
+    console.log(message);
+}
+
 
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
 
     function playRound(humanChoice, computerChoice) {
+        const beats = {
+            'rock': 'scissors',
+            'paper': 'rock',
+            'scissors': 'paper'
+        }
         if (humanChoice === computerChoice) {
-            console.log(`It's a draw!`);
-        } else if (humanChoice === 'rock' && computerChoice === 'paper') {
-            console.log(`Computer chose: ${computerChoice}`);
-            console.log(`You lose! Paper beats Rock`);
-            computerScore++;
-        } else if (humanChoice === 'rock' && computerChoice === 'scissors') {
-            console.log(`Computer chose: ${computerChoice}`);
-            console.log(`You win! Rock beats Scissors`);
+            getRoundResult(computerChoice, 'It\'s a draw!');
+        } else if (beats[humanChoice] === computerChoice) {
+            getRoundResult(computerChoice, `You win! ${capitalizeWord(humanChoice)} beats ${capitalizeWord(computerChoice)}`);
             humanScore++;
-        } else if (humanChoice === 'paper' && computerChoice === 'scissors') {
-            console.log(`Computer chose: ${computerChoice}`);
-            console.log(`You lose! Scissors beats Paper`);
+        } else {
+            getRoundResult(computerChoice, `You lose! ${capitalizeWord(computerChoice)} beats ${capitalizeWord(humanChoice)}`, computerChoice);
             computerScore++;
-        } else if (humanChoice === 'paper' && computerChoice === 'rock') {
-            console.log(`Computer chose: ${computerChoice}`);
-            console.log(`You win! Paper beats Rock`);
-            humanScore++;
-        } else if (humanChoice === 'scissors' && computerChoice === 'rock') {
-            console.log(`Computer chose: ${computerChoice}`);
-            console.log(`You lose! Rock beats Scissors`);
-            computerScore++;
-        } else if (humanChoice === 'scissors' && computerChoice === 'paper') {
-            console.log(`Computer chose: ${computerChoice}`);
-            console.log(`You win! Scissors beats Paper`);
-            humanScore++;
         }
         console.log(`Human score: ${humanScore}`);
         console.log(`Computer score: ${computerScore}`);
@@ -62,7 +58,7 @@ function playGame() {
 
         playRound(humanChoice, computerChoice);
     }
-    console.log(getResult(humanScore, computerScore));
+    console.log(getGameResult(humanScore, computerScore));
 }
 
 playGame();
