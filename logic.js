@@ -24,7 +24,7 @@ function capitalizeWord(word) {
     return word[0].toUpperCase() + word.slice(1);
 }
 
-function getRoundResult(computerChoice, message) {
+function logRoundResult(computerChoice, message) {
     console.log(`Computer chose: ${capitalizeWord(computerChoice)}`);
     console.log(message);
 }
@@ -41,12 +41,12 @@ function playGame() {
             'scissors': 'paper'
         }
         if (humanChoice === computerChoice) {
-            getRoundResult(computerChoice, 'It\'s a draw!');
+            logRoundResult(computerChoice, 'It\'s a draw!');
         } else if (beats[humanChoice] === computerChoice) {
-            getRoundResult(computerChoice, `You win! ${capitalizeWord(humanChoice)} beats ${capitalizeWord(computerChoice)}`);
+            logRoundResult(computerChoice, `You win! ${capitalizeWord(humanChoice)} beats ${capitalizeWord(computerChoice)}`);
             humanScore++;
         } else {
-            getRoundResult(computerChoice, `You lose! ${capitalizeWord(computerChoice)} beats ${capitalizeWord(humanChoice)}`, computerChoice);
+            logRoundResult(computerChoice, `You lose! ${capitalizeWord(computerChoice)} beats ${capitalizeWord(humanChoice)}`, computerChoice);
             computerScore++;
         }
         console.log(`Human score: ${humanScore}`);
