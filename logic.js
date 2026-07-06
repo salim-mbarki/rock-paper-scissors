@@ -25,14 +25,27 @@ function capitalizeWord(word) {
 }
 
 function logRoundResult(computerChoice, message) {
-    console.log(`Computer chose: ${capitalizeWord(computerChoice)}`);
-    console.log(message);
+    const computerChoiceElm = document.getElementById("computer-choice");
+    const roundResultElm = document.getElementById("round-result");
+    computerChoiceElm.innerText = `Computer chose: ${capitalizeWord(computerChoice)}`;
+    roundResultElm.innerText = message;
 }
 
 
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
+    const choiceBtns = document.querySelectorAll(".choiceBtn");
+    const humanScoreElm = document.getElementById("human-score");
+    const computerScoreElm = document.getElementById("computer-score");
+
+    choiceBtns.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const humanChoice = e.target.value;
+            const computerChoice = getComputerChoice();
+            playRound(humanChoice, computerChoice);
+        })
+    })
 
     function playRound(humanChoice, computerChoice) {
         const beats = {
@@ -49,16 +62,16 @@ function playGame() {
             logRoundResult(computerChoice, `You lose! ${capitalizeWord(computerChoice)} beats ${capitalizeWord(humanChoice)}`, computerChoice);
             computerScore++;
         }
-        console.log(`Human score: ${humanScore}`);
-        console.log(`Computer score: ${computerScore}`);
-    }
-    for (let i = 0; i < 5; i++) {
-        let humanChoice = getHumanChoice();
-        let computerChoice = getComputerChoice();
 
-        playRound(humanChoice, computerChoice);
+        humanScoreElm.textContent = `Human score: ${humanScore}`;
+        computerScoreElm.textContent = `Computer score: ${computerScore}`;
+
+        if (humanScore >= 5 || computerScore >= 5) {
+            const gameResult = document.createElement("h2");
+            gameResult.innerText = getGameResult(humanScore, computerScore);
+            document.querySelector(".results").appendChild(gameResult);
+        }
     }
-    console.log(getGameResult(humanScore, computerScore));
 }
 
 playGame();

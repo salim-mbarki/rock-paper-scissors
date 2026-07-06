@@ -4,7 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <script src="./logic.js"></script>
+    <script src="./logic.js" defer></script>
+    <style>
+      .board {
+        margin-top: 70px;
+        text-align: center;
+      }
+      .choiceBtn {
+        padding: 5px 10px;
+      }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <div class="board">
+      <div class="controls">
+        <button class="choiceBtn" value="rock">Rock</button>
+        <button class="choiceBtn" value="paper">Paper</button>
+        <button class="choiceBtn" value="scissors">Scissors</button>
+      </div>
+      <div class="results">
+        <p id="computer-choice"></p>
+        <p id="round-result"></p>
+        <p id="human-score">Human score: 0</p>
+        <p id="computer-score">Computer score: 0</p>
+      </div>
+    </div>
+  </body>
 </html>
